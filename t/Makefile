@@ -25,6 +25,7 @@ TESTS += \
 		 20-config-root-inheritance.t \
 		 30-config-sysroot.t \
 		 40-ui-cb-download-progress.t \
+		 50-pacreport-optional-for.t \
 		 99-pu_list_shift.t
 
 %.t: %.c ../lib/libpacutils.so ../ext/tap.c/tap.c Makefile
@@ -36,6 +37,11 @@ check: tests
 tests: $(TESTS)
 
 all: tests
+
+50-pacreport-optional-for.t: | ../src/pacreport
+
+../src/pacreport: ../src/pacreport.c | ../lib/libpacutils.so
+	$(MAKE) -C ../src pacreport
 
 valgrind: tests
 	LD_LIBRARY_PATH=../lib $(PROVE) --exec="./runtest.sh -v" $(TESTS)

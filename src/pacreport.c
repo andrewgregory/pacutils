@@ -56,6 +56,7 @@ enum longopt_flags {
   FLAG_HELP,
   FLAG_MISSING_FILES,
   FLAG_OPTIONAL_DEPS,
+  FLAG_OPTIONAL_FOR,
   FLAG_ORPHANS,
   FLAG_ROOT,
   FLAG_SYSROOT,
@@ -706,7 +707,7 @@ pu_config_t *parse_opts(int argc, char **argv) {
     {"missing-files", no_argument, NULL, FLAG_MISSING_FILES },
     {"unowned-files", no_argument, NULL, FLAG_ORPHANS       },
     {"optional-deps", no_argument, NULL, FLAG_OPTIONAL_DEPS },
-    {"optional-for", no_argument, &show_optional_for, 1 },
+    {"optional-for", no_argument, NULL, FLAG_OPTIONAL_FOR },
 
     {"help", no_argument, NULL, FLAG_HELP          },
     {"version", no_argument, NULL, FLAG_VERSION       },
@@ -754,6 +755,9 @@ pu_config_t *parse_opts(int argc, char **argv) {
         break;
       case FLAG_OPTIONAL_DEPS:
         optional_deps = 1;
+        break;
+      case FLAG_OPTIONAL_FOR:
+        show_optional_for = 1;
         break;
       case FLAG_ORPHANS:
         ++orphan_files;
